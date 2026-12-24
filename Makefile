@@ -6,6 +6,8 @@ TARGET ?= .
 
 check:
 	$(PYTHON) docs/tools/conformance.py --all
+	$(PYTHON) -B -m unittest discover -s docs/tools
+	$(PYTHON) -B -m unittest discover -s tests
 
 test: check
 

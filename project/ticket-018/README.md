@@ -2,8 +2,9 @@
 
 - **ID**: ticket-018
 - **Owner**: unresolved:human
-- **Status**: IN_PROGRESS
-- **Workflow state**: EDIT
+- **Status**: DONE
+- **Landed**: PR #27; closed by ticket-022
+- **Workflow state**: DONE
 - **Created**: 2026-12-08
 
 ## Goal and scope
