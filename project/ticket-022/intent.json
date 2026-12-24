@@ -26,5 +26,60 @@
   "stacks": [],
   "dependsOn": [],
   "conflictsWith": [],
-  "integrationTicket": null
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "6c5966f21418c07abcc84ea8bf745306753d7855",
+    "targetBranch": "main",
+    "outcome": "Landed tickets no longer block CI, and CI runs the tool tests.",
+    "nonGoals": [
+      "Change an adopted standard or its pin.",
+      "Change rules, schemas or tools."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Close landed tickets by status only and call the existing test suites from make check.",
+      "components": [
+        {
+          "name": "checks",
+          "paths": [
+            "Makefile"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci"
+        ],
+        "evidence": "Gate passes after a change."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "make check"
+        ],
+        "evidence": "28 tests pass."
+      }
+    ]
+  }
 }
