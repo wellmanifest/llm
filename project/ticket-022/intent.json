@@ -35,7 +35,7 @@
       "Change an adopted standard or its pin.",
       "Change rules, schemas or tools."
     ],
-    "complexity": "XS",
+    "complexity": "S",
     "estimatedMinutes": 20,
     "budgets": {
       "maxImplementationFiles": 1,
