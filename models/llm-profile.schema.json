@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wellmanifest.dev/llm/v1/llm-profile.schema.json",
+  "$id": "https://wellmanifest.com/llm/v1/llm-profile.schema.json",
   "title": "wellmanifest/llm Subactor-first profile",
   "type": "object",
   "additionalProperties": false,

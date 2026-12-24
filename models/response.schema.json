@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wellmanifest.dev/llm/v1/response.schema.json",
+  "$id": "https://wellmanifest.com/llm/v1/response.schema.json",
   "title": "wellmanifest/llm operation response",
   "type": "object",
   "additionalProperties": false,
