@@ -2,8 +2,9 @@
 
 - **ID**: ticket-016
 - **Owner**: agent:antigravity (`SESSION_EXECUTION_AUTHORIZATION`)
-- **Status**: IN_PROGRESS
-- **Workflow state**: EDIT
+- **Status**: DONE
+- **Landed**: PR #25; closed by ticket-022
+- **Workflow state**: DONE
 - **Created**: 2026-11-21
 
 ## Goal and scope

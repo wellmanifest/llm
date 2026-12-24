@@ -2,8 +2,9 @@
 
 - **ID**: ticket-014
 - **Owner**: tom
-- **Status**: IN_PROGRESS
-- **Workflow state**: EDIT
+- **Status**: DONE
+- **Landed**: PR #23; closed by ticket-022
+- **Workflow state**: DONE
 - **Created**: 2026-11-11
 
 ## Goal and scope
