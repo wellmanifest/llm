@@ -454,19 +454,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.all or (args.request is None and args.response is None):
         check_schema(
             MODELS / "llm-profile.schema.json",
-            "https://wellmanifest.dev/llm/v1/llm-profile.schema.json",
+            "https://wellmanifest.com/llm/v1/llm-profile.schema.json",
             "wellmanifest.llm-profile/v1",
             errors,
         )
         check_schema(
             MODELS / "request.schema.json",
-            "https://wellmanifest.dev/llm/v1/request.schema.json",
+            "https://wellmanifest.com/llm/v1/request.schema.json",
             "wellmanifest.llm-request/v1",
             errors,
         )
         check_schema(
             MODELS / "response.schema.json",
-            "https://wellmanifest.dev/llm/v1/response.schema.json",
+            "https://wellmanifest.com/llm/v1/response.schema.json",
             "wellmanifest.llm-response/v1",
             errors,
         )
