@@ -22,7 +22,8 @@
         }
       },
       "outputSchema": {
-        "type": "array"
+        "type": "array",
+        "items": {"type": "string"}
       }
     },
     {
@@ -42,7 +43,8 @@
         }
       },
       "outputSchema": {
-        "type": "array"
+        "type": "array",
+        "items": {"type": "string"}
       }
     },
     {
@@ -61,7 +63,27 @@
           "path": {"type": "string"}
         }
       },
-      "outputSchema": {}
+      "outputSchema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+                },
+                {"type": ["string", "number", "boolean", "null"]}
+              ]
+            }
+          },
+          {"type": ["string", "number", "boolean", "null"]}
+        ]
+      }
     },
     {
       "id": "llm_parse_rfc3339",
@@ -79,7 +101,10 @@
           "value": {"type": "string"}
         }
       },
-      "outputSchema": {}
+      "outputSchema": {
+        "type": ["string", "null"],
+        "format": "date-time"
+      }
     }
   ]
 }
