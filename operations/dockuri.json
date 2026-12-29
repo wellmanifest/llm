@@ -1,0 +1,85 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-llm",
+  "repository": "https://github.com/wellmanifest/llm",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "llm_validate_request_document",
+      "name": "llm_validate_request_document",
+      "uri": "proc://wellmanifest-llm/request/validate/v1",
+      "desc": "Validate an LLM request document against the closed v1 contract.",
+      "effects": ["pure"],
+      "runtimeRef": "docs/tools/schema_validators.py:validate_request_document",
+      "tags": ["llm", "request", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc"],
+        "properties": {
+          "doc": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "llm_validate_response_document",
+      "name": "llm_validate_response_document",
+      "uri": "proc://wellmanifest-llm/response/validate/v1",
+      "desc": "Validate an LLM response document against the closed v1 contract.",
+      "effects": ["pure"],
+      "runtimeRef": "docs/tools/schema_validators.py:validate_response_document",
+      "tags": ["llm", "response", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc"],
+        "properties": {
+          "doc": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "llm_load_strict_json",
+      "name": "llm_load_strict_json",
+      "uri": "proc://wellmanifest-llm/io/load-strict-json/v1",
+      "desc": "Read a regular non-symlink UTF-8 JSON file strictly with duplicate-key and size checks.",
+      "effects": ["read"],
+      "runtimeRef": "docs/tools/llm_io.py:load_strict_json",
+      "tags": ["llm", "io", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"}
+        }
+      },
+      "outputSchema": {}
+    },
+    {
+      "id": "llm_parse_rfc3339",
+      "name": "llm_parse_rfc3339",
+      "uri": "proc://wellmanifest-llm/time/parse-rfc3339/v1",
+      "desc": "Parse an RFC 3339 timestamp string into a timezone-aware datetime or None.",
+      "effects": ["pure"],
+      "runtimeRef": "docs/tools/schema_validators.py:parse_rfc3339",
+      "tags": ["llm", "time", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "string"}
+        }
+      },
+      "outputSchema": {}
+    }
+  ]
+}
