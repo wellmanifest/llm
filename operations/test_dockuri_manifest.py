@@ -57,6 +57,36 @@ def _load_module_from_path(rel_path: str):
 
 
 class LlmDockuriManifestTests(unittest.TestCase):
+    def _assert_closed_schema(self, schema: object, path: str) -> None:
+        self.assertIsInstance(schema, dict, f"{path}: schema must be an object")
+        assert isinstance(schema, dict)
+        if "anyOf" in schema:
+            branches = schema["anyOf"]
+            self.assertIsInstance(branches, list, f"{path}.anyOf must be a list")
+            self.assertTrue(branches, f"{path}.anyOf must be non-empty")
+            for idx, branch in enumerate(branches):
+                self._assert_closed_schema(branch, f"{path}.anyOf[{idx}]")
+            return
+        stype = schema.get("type")
+        if stype == "object":
+            additional = schema.get("additionalProperties")
+            self.assertIsNot(additional, True, f"{path}: additionalProperties=true is open")
+            props = schema.get("properties")
+            if isinstance(props, dict) and props:
+                for key, sub in props.items():
+                    self._assert_closed_schema(sub, f"{path}.properties.{key}")
+            else:
+                self.assertTrue(
+                    additional is False or (isinstance(additional, dict) and bool(additional)),
+                    f"{path}: object schema needs closed properties or typed additionalProperties",
+                )
+        elif stype == "array":
+            items = schema.get("items")
+            self.assertIsInstance(items, dict, f"{path}: array schema requires items object")
+            self._assert_closed_schema(items, f"{path}.items")
+        else:
+            self.assertIsNotNone(stype, f"{path}: schema must declare type or anyOf")
+
     def test_manifest_is_closed_read_only_and_secret_free(self) -> None:
         raw_text = MANIFEST_PATH.read_text(encoding="utf-8")
         self.assertIsNone(SECRET_PATTERN.search(raw_text))
@@ -81,6 +111,7 @@ class LlmDockuriManifestTests(unittest.TestCase):
             self.assertTrue(set(op["effects"]).issubset({"pure", "read"}))
             self.assertEqual(op["inputSchema"]["type"], "object")
             self.assertIs(op["inputSchema"]["additionalProperties"], False)
+            self._assert_closed_schema(op["outputSchema"], f"{op['id']}.outputSchema")
 
     def test_all_four_runtime_refs_resolve_match_signatures_and_invoke(self) -> None:
         original_path = list(sys.path)
@@ -107,12 +138,12 @@ class LlmDockuriManifestTests(unittest.TestCase):
                 resolved[op["id"]] = target
 
             req_errors = resolved["llm_validate_request_document"]({})
-            self.assertIsInstance(req_errors, list)
             self.assertGreater(len(req_errors), 0)
+            self.assertTrue(all(isinstance(item, str) for item in req_errors))
 
             res_errors = resolved["llm_validate_response_document"]({})
-            self.assertIsInstance(res_errors, list)
             self.assertGreater(len(res_errors), 0)
+            self.assertTrue(all(isinstance(item, str) for item in res_errors))
 
             profile = resolved["llm_load_strict_json"](ROOT / "models" / "subactor-first.v1.json")
             self.assertIsInstance(profile, dict)
@@ -120,6 +151,7 @@ class LlmDockuriManifestTests(unittest.TestCase):
             parsed = resolved["llm_parse_rfc3339"]("2026-12-29T12:00:00Z")
             self.assertIsInstance(parsed, dt.datetime)
             self.assertIsNotNone(parsed.tzinfo)
+            self.assertIsNone(resolved["llm_parse_rfc3339"]("invalid"))
         finally:
             sys.path[:] = original_path
 
