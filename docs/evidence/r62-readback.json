@@ -1,0 +1,32 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/llm/existing-015-017-reconcile",
+  "repository": "wellmanifest/llm",
+  "pr_number": 30,
+  "pr_url": "https://github.com/wellmanifest/llm/pull/30",
+  "head_sha": "171764d6bf55c14d5d634f817a6160dc97227d65",
+  "merge_commit": "a7638d0489578e934c9a52e7297d3004e4f24448",
+  "review_id": "PRR_kwDOUACS488AAAABhjkW0Q",
+  "notes": "PR #29 (ticket-022, merge 8cd5cf51455278659ef67fb6ca25674995533310, manual-owner-override with all CI checks PASS) closed landed tickets 014-018 and 021 and wired tool tests into make check; PR #30 (ticket-023, merge a7638d0489578e934c9a52e7297d3004e4f24448) subsequently passed governance / remote lifecycle, windows-governance, test, and onedev/local-verify under independent app/ifuri-validator-agent approval (PRR_kwDOUACS488AAAABhjkW0Q).",
+  "fixture_files": {
+    "Makefile": "b4aaca72753e013195f307700de6a5926dac88589d08b3f7ac8961fa43ea4db9",
+    "project/ticket-015/README.md": "712781797b20149c67400c2b2b6ae62df305ad3f8abe3c52bb1aeb5dc1a10860",
+    "project/ticket-017/README.md": "dddeea74f9f4b67c9a318564379f0d313ef9bc6884c96ede83978fce40076c9b",
+    "project/ticket-022/README.md": "1bee2ee8b84c784afa519ac777e6d23fca969c442190b3ab18f773c9d83105bf"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/llm/existing-015-017-reconcile#primary:a423a4cadf887ca8",
+      "criterion_version": 1,
+      "criterion_sha256": "a423a4cadf887ca829f25a2b0eb96422d9c8141da4c8d3c5b0cd06978f86960d",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/llm/pull/30@a7638d0489578e934c9a52e7297d3004e4f24448",
+      "observed_at": "2026-12-29T15:08:22Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}
