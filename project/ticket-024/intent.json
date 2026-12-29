@@ -1,0 +1,71 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-024",
+  "summary": "Publish r62 readback evidence for existing-015-017-reconcile",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/r62-readback.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "a7638d0489578e934c9a52e7297d3004e4f24448",
+    "targetBranch": "main",
+    "outcome": "Publish r62 readback evidence for existing-015-017-reconcile",
+    "nonGoals": [
+      "No code, schema, policy, or runtime changes outside docs/evidence/r62-readback.json."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Publish exact merge-commit-pinned r62 readback evidence for wellmanifest/llm/existing-015-017-reconcile.",
+      "components": [
+        {
+          "name": "integration",
+          "paths": [
+            "docs/evidence/r62-readback.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base a7638d0489578e934c9a52e7297d3004e4f24448; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci"
+        ],
+        "evidence": "Governance gate and readback JSON blob pin verification pass."
+      }
+    ]
+  }
+}
